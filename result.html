@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nile Valley University — Transcript</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --ink:#10182b;
+    --navy:#16264f;
+    --accent:#3c6dd6;
+    --paper:#f4f6fb;
+    --card:#ffffff;
+    --line:#e4e8f1;
+    --muted:#6b7385;
+    --good:#1f8a4c;
+    --good-bg:#e6f6ec;
+    --b-bg:#e8f0ff; --b-fg:#2b5bd7;
+    --c-bg:#fff3e0; --c-fg:#c2780a;
+    --mono: 'Courier New', monospace;
+    --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);}
+
+  .layout{display:flex;min-height:100vh;}
+  .sidebar{
+    width:230px;background:var(--navy);color:#cfd8f0;flex-shrink:0;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .sb-top .sb-brand{display:flex;align-items:center;gap:10px;padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .sb-brand .badge{width:36px;height:36px;border-radius:9px;font-size:11px;margin:0;background:linear-gradient(135deg,var(--navy),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+  .sb-brand b{display:block;color:#fff;font-size:14px;}
+  .sb-brand span{font-size:11px;color:#9fb0d8;}
+  .sb-section{padding:14px 10px 0;}
+  .sb-label{font-size:10.5px;letter-spacing:.08em;color:#7c8bbd;padding:0 10px;margin-bottom:6px;font-weight:700;}
+  .sb-link{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;font-size:13px;color:#cfd8f0;text-decoration:none;cursor:default;}
+  .sb-link.active{background:rgba(255,255,255,.1);color:#fff;border-left:3px solid #ffb646;font-weight:600;}
+  .sb-bottom{padding:14px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#cfd8f0;}
+
+  .main{flex:1;display:flex;flex-direction:column;}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);
+  }
+  .topbar h2{font-size:17px;margin:0;}
+  .topbar-right{display:flex;align-items:center;gap:12px;}
+  .pill{background:#eef2fb;border-radius:20px;padding:5px 12px;font-size:12px;color:#3a4666;font-weight:600;}
+  .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--accent));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
+
+  .content{padding:22px 24px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+  .stat-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;}
+  .stat-card.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(60,109,214,.12);}
+  .stat-card .label{font-size:10.5px;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:10px;}
+  .stat-card .value{font-size:22px;font-weight:800;}
+  .stat-card .value small{font-size:12px;font-weight:500;color:var(--muted);}
+  .stat-card .value.blue{color:var(--accent);}
+  .stat-card .value.amber{color:#d98a14;}
+  .stat-card .value.green{color:var(--good);}
+
+  .row-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+  .info-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;color:#2b3350;}
+  .info-row span.chev{color:#b7bfd2;}
+
+  .term-card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden;}
+  .term-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .term-head h3{margin:0;font-size:16px;}
+  .term-tag{background:#eef2fb;border-radius:7px;padding:3px 9px;font-size:11.5px;color:#56618a;}
+  .posted-tag{background:var(--good-bg);color:var(--good);border-radius:7px;padding:3px 9px;font-size:11.5px;font-weight:700;}
+  .term-gpa{margin-left:auto;font-size:12.5px;color:var(--muted);}
+  .term-gpa b{color:var(--accent);font-size:14px;}
+
+  table{width:100%;border-collapse:collapse;}
+  thead th{
+    text-align:left;font-size:10.5px;letter-spacing:.06em;color:var(--muted);
+    padding:10px 18px;border-bottom:1px solid var(--line);font-weight:700;
+  }
+  tbody td{padding:13px 18px;border-bottom:1px solid var(--line);font-size:13.5px;}
+  tbody tr:last-child td{border-bottom:none;}
+  .course-name{font-weight:700;color:#1c2540;}
+  .course-code{display:block;font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px;}
+  .grade-chip{padding:2px 10px;border-radius:20px;font-weight:700;font-size:12.5px;}
+  .grade-chip.b{background:var(--b-bg);color:var(--b-fg);}
+  .grade-chip.c{background:var(--c-bg);color:var(--c-fg);}
+  .status-pass{background:var(--good-bg);color:var(--good);padding:2px 12px;border-radius:20px;font-size:12px;font-weight:700;}
+  .term-foot{display:flex;gap:34px;padding:14px 18px;background:#fafbfd;font-size:12px;color:var(--muted);}
+  .term-foot b{color:#1c2540;font-size:13px;}
+
+  @media(max-width:720px){
+    .sidebar{display:none;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .row-cards{grid-template-columns:1fr;}
+    .content{padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <div class="badge">NVU</div>
+        <div>
+          <b>NVU Portal</b>
+          <span>Student Portal</span>
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">ACADEMIC</div>
+        <div class="sb-link active">📋 Transcript</div>
+        <div class="sb-link">📘 Registration</div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">FINANCIAL</div>
+        <div class="sb-link">💳 Payments</div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-label">ACCOUNT</div>
+        <div class="sb-link">👤 Student Info</div>
+      </div>
+    </div>
+    <div class="sb-bottom">🚪 Logout (<span id="logout-link" style="text-decoration:underline;cursor:pointer;">click here</span>)</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h2>Transcript</h2>
+      <div class="topbar-right">
+        <span class="pill">فيصل احمد فيصل محمد علي</span>
+        <div class="avatar">فع</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat-card active">
+          <div class="label">CUMULATIVE GPA</div>
+          <div class="value blue">2.93 <small>/4.00</small></div>
+        </div>
+        <div class="stat-card">
+          <div class="label">GRADE</div>
+          <div class="value">B-</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">EARNED HOURS</div>
+          <div class="value green">37 <small>hrs</small></div>
+        </div>
+        <div class="stat-card">
+          <div class="label">LEVEL</div>
+          <div class="value amber">2</div>
+        </div>
+      </div>
+
+      <div class="row-cards">
+        <div class="info-row">ⓘ GPA Scale <span class="chev">›</span></div>
+        <div class="info-row">📈 Academic Levels <span class="chev">›</span></div>
+      </div>
+
+      <div class="term-card">
+        <div class="term-head">
+          <h3>SPRING</h3>
+          <span class="term-tag">2025 / 2026</span>
+          <span class="posted-tag">Posted</span>
+          <span class="term-gpa">GPA <b>2.93</b></span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>COURSE</th><th>CREDIT HOURS</th><th>MARKS</th><th>GRADE</th><th>POINTS</th><th>STATUS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="course-name">BAS 103-Physics</span><span class="course-code">BAS 103</span></td><td>3</td><td>85.0</td><td><span class="grade-chip b">B+</span></td><td>3.20</td><td><span class="status-pass">Pass</span></td></tr>
+            <tr><td><span class="course-name">BAS 203-Fundamentals of Management</span><span class="course-code">BAS 203</span></td><td>3</td><td>73.0</td><td><span class="grade-chip c">C+</span></td><td>2.60</td><td><span class="status-pass">Pass</span></td></tr>
+            <tr><td><span class="course-name">COM 103-Programming</span><span class="course-code">COM 103</span></td><td>3</td><td>74.0</td><td><span class="grade-chip c">C+</span></td><td>2.60</td><td><span class="status-pass">Pass</span></td></tr>
+            <tr><td><span class="course-name">COM 104-Logic Design</span><span class="course-code">COM 104</span></td><td>3</td><td>84.0</td><td><span class="grade-chip b">B+</span></td><td>3.20</td><td><span class="status-pass">Pass</span></td></tr>
+            <tr><td><span class="course-name">GEN 102-English II</span><span class="course-code">GEN 102</span></td><td>2</td><td>76.0</td><td><span class="grade-chip b">B-</span></td><td>2.80</td><td><span class="status-pass">Pass</span></td></tr>
+            <tr><td><span class="course-name">GEN 113-Creative Thinking</span><span class="course-code">GEN 113</span></td><td>2</td><td>87.0</td><td><span class="grade-chip b">B+</span></td><td>3.20</td><td><span class="status-pass">Pass</span></td></tr>
+            <tr><td><span class="course-name">GEN 115-Professional Ethics</span><span class="course-code">GEN 115</span></td><td>2</td><td>83.0</td><td><span class="grade-chip b">B</span></td><td>3.00</td><td><span class="status-pass">Pass</span></td></tr>
+          </tbody>
+        </table>
+        <div class="term-foot">
+          <div>TERM<br><b>GPA: 2.93</b></div>
+          <div>HRS<br><b>18/18</b></div>
+          <div>POINTS<br><b>50.80</b></div>
+          <div>CUMULATIVE<br><b>CGPA: 2.93</b></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simple guard: if someone opens this page directly without logging in,
+  // send them back to the login page.
+  if(sessionStorage.getItem('nvu_logged_in') !== '1'){
+    window.location.href = 'الصفحة الرئيسية.html';
+  }
+
+  document.getElementById('logout-link').addEventListener('click', function(){
+    sessionStorage.removeItem('nvu_logged_in');
+    window.location.href = 'index.html';
+  });
+</script>
+
+</body>
+</html>

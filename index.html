@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Helwan National University — Demo Student Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --ink:#10182b;
+    --navy:#16264f;
+    --accent:#3c6dd6;
+    --paper:#f4f6fb;
+    --card:#ffffff;
+    --line:#e4e8f1;
+    --muted:#6b7385;
+    --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);}
+
+  #login-view{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      linear-gradient(180deg, rgba(16,24,43,.78), rgba(16,24,43,.55)),
+      repeating-linear-gradient(135deg, #1c2c52 0 2px, #223a78 2px 4px);
+    padding:24px;
+  }
+  .login-card{
+    width:100%;max-width:380px;background:var(--card);
+    border-radius:18px;padding:34px 30px 28px;
+    box-shadow:0 30px 60px rgba(10,16,35,.35);
+    text-align:center;
+  }
+  .badge{
+    width:54px;height:54px;border-radius:14px;margin:0 auto 16px;
+    background:linear-gradient(135deg,var(--navy),var(--accent));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;letter-spacing:.5px;
+  }
+  .login-card h1{font-size:21px;margin:0 0 4px;}
+  .login-card p.sub{color:var(--muted);font-size:13px;margin:0 0 24px;}
+  .field{text-align:left;margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#2b3350;}
+  .input-wrap{position:relative;}
+  .input-wrap input{
+    width:100%;padding:11px 14px 11px 36px;border:1.5px solid var(--line);
+    border-radius:10px;font-size:14px;outline:none;background:#fbfcfe;
+  }
+  .input-wrap input:focus{border-color:var(--accent);background:#fff;}
+  .input-wrap .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#9aa3b8;font-size:14px;}
+  .eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);cursor:pointer;color:#9aa3b8;font-size:13px;background:none;border:none;}
+  .remember{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);margin:2px 0 18px;}
+  .signin-btn{
+    width:100%;padding:12px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,var(--navy),var(--accent));
+    color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .signin-btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(60,109,214,.35);}
+  .footer-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);}
+  .footer-note b{display:block;color:#2b3350;font-size:12.5px;margin-bottom:2px;}
+  .demo-hint{
+    margin-top:14px;background:#f1f5ff;border:1px dashed #b7c8f2;border-radius:10px;
+    padding:9px 10px;font-size:11px;color:#3c4e82;line-height:1.5;
+  }
+  .error-msg{
+    display:none;background:#fdeceb;color:#b3261e;border:1px solid #f5c2bf;
+    border-radius:9px;padding:9px 12px;font-size:12.5px;margin-bottom:14px;text-align:left;
+  }
+  .error-msg.show{display:block;}
+</style>
+</head>
+<body>
+
+<div id="login-view">
+  <div class="login-card">
+    <div class="badge">HNU</div>
+    <h1>Welcome Back</h1>
+    <p class="sub">Sign in to your student portal</p>
+
+    <div class="error-msg" id="error-msg">Incorrect username or password. Please try again.</div>
+
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label>Username</label>
+        <div class="input-wrap">
+          <span class="icon">&#128100;</span>
+          <input type="text" id="username" placeholder="Enter your username">
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <span class="icon">&#128274;</span>
+          <input type="password" id="password" placeholder="Enter your password">
+          <button type="button" class="eye" id="toggle-eye">&#128065;</button>
+        </div>
+      </div>
+      <div class="remember">
+        <input type="checkbox" id="remember"> <label for="remember">Remember me for 30 days</label>
+      </div>
+      <button type="submit" class="signin-btn">Sign In</button>
+    </form>
+
+    <div class="footer-note">
+      <b>Helwan National University</b>
+      Student Information System
+    </div>
+    <div class="demo-hint">
+      ⚠️ Demo only — fictional university, sample data.<br>
+      Username: <b></b> — Password: <b></b>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEMO_USER = "932250118";
+  const DEMO_PASS = "30607012803997";
+
+  const form = document.getElementById('login-form');
+  const errorMsg = document.getElementById('error-msg');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+
+    if(u === DEMO_USER && p === DEMO_PASS){
+      sessionStorage.setItem('nvu_logged_in', '1');
+      window.location.href = 'result.html';
+    } else {
+      errorMsg.classList.add('show');
+    }
+  });
+
+  document.getElementById('toggle-eye').addEventListener('click', function(){
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  });
+</script>
+
+</body>
+</html>
